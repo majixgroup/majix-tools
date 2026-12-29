@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   BookOpen,
   FileDown,
+  LayoutGrid,
   FolderTree,
   Gauge,
   Globe2,
@@ -27,6 +28,8 @@ import Rutas from "./pestanas/Rutas";
 import OtrasWebs from "./pestanas/OtrasWebs";
 import Cuenta from "./pestanas/Cuenta";
 import Informes from "./pestanas/Informes";
+import GaleriaWidgets from "./pestanas/Widgets";
+import CapaWidgets from "./widgets/Capa";
 import { BloqueoPlan, Candado } from "./Candado";
 import { incluye, type FuncionId } from "./planes";
 import PantallaSesion from "./PantallaSesion";
@@ -59,6 +62,7 @@ type PestanaId =
   | "consola"
   | "rutas"
   | "otras-webs"
+  | "widgets"
   | "informes"
   | "cuenta";
 
@@ -112,6 +116,12 @@ const PESTANAS: {
     etiqueta: "tab.otrasWebs",
     descripcion: "tab.otrasWebs.desc",
     Icono: Globe2,
+  },
+  {
+    id: "widgets",
+    etiqueta: "tab.widgets",
+    descripcion: "tab.widgets.desc",
+    Icono: LayoutGrid,
   },
   {
     id: "informes",
@@ -297,6 +307,8 @@ export default function Panel() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[2147483000] flex justify-center px-2">
+      {/* Los widgets van primero: dentro de este mismo contexto de apilado, la ventana y el botón se pintan encima. */}
+      <CapaWidgets m={m} />
       <div className="relative flex flex-col items-center">
         {/* ── LA VENTANA ──
             Solo existe mientras está abierta: cerrada no hay pestañas
@@ -502,6 +514,8 @@ export default function Panel() {
                         <ConsolaYRed />
                       ) : pestana === "rutas" ? (
                         <Rutas />
+                      ) : pestana === "widgets" ? (
+                        <GaleriaWidgets />
                       ) : pestana === "informes" ? (
                         <Informes />
                       ) : pestana === "cuenta" ? (
