@@ -1,0 +1,21 @@
+name: Dependencias
+
+# Revisa lo que un PR añade o cambia en las dependencias: bloquea las que tengan vulnerabilidades conocidas
+# de gravedad alta o crítica, antes de que lleguen a main.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    name: Revisión de dependencias
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Revisar dependencias
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high

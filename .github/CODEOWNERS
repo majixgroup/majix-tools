@@ -1,2 +1,14 @@
 # Revisión por defecto: el equipo de Developers.
 * @majixgroup/majix-developers
+
+# Lo que se ejecuta en el ordenador de quien instala la herramienta, o decide qué se publica, lo revisa
+# además el equipo de Cybersecurity: el código compilado (dist/), el plugin y la CLI, los scripts de
+# compilación, los workflows y las dependencias.
+/dist/                       @majixgroup/majix-developers @majixgroup/majix-cyber-security
+/src/servidor/               @majixgroup/majix-developers @majixgroup/majix-cyber-security
+/src/vite/                   @majixgroup/majix-developers @majixgroup/majix-cyber-security
+/src/cli/                    @majixgroup/majix-developers @majixgroup/majix-cyber-security
+/scripts/                    @majixgroup/majix-developers @majixgroup/majix-cyber-security
+/.github/                    @majixgroup/majix-developers @majixgroup/majix-cyber-security
+/package.json                @majixgroup/majix-developers @majixgroup/majix-cyber-security
+/package-lock.json           @majixgroup/majix-developers @majixgroup/majix-cyber-security

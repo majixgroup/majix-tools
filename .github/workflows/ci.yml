@@ -40,3 +40,42 @@ jobs:
         run: npm test
       - name: Test de punta a punta (Vite real y MAJIX simulado)
         run: npm run test:integracion
+
+  # ── INTEGRIDAD DE dist/ ──
+  # El paquete se instala desde este repositorio con `dist/` ya compilado, y un fichero minificado no se puede
+  # revisar a ojo. Por eso hay dos reglas, y las dos las comprueba esta tarea:
+  #   1. `dist/` solo cambia en el PR de una versión (el título empieza por «release»);
+  #   2. en ese PR, `dist/` tiene que ser EXACTAMENTE lo que sale de compilar el código fuente del propio PR:
+  #      no se puede esconder en `dist/` nada que no esté en `src/`.
+  dist:
+    name: Integridad de dist/
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    env:
+      TITULO: ${{ github.event.pull_request.title }}
+      BASE: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: ¿El PR toca dist/?
+        id: toca
+        run: |
+          if git diff --name-only "$BASE" HEAD -- dist | grep -q .; then echo "toca=si" >> "$GITHUB_OUTPUT"; fi
+      - name: Solo el PR de una versión puede tocar dist/
+        if: steps.toca.outputs.toca == 'si' && !startsWith(env.TITULO, 'release')
+        run: |
+          echo "::error::Este PR modifica dist/ pero no es de una versión (el título debe empezar por «release»)."
+          exit 1
+      - name: Compilar y comparar con dist/
+        if: steps.toca.outputs.toca == 'si'
+        run: |
+          npm ci
+          npm run build
+          git diff --exit-code -- dist || { echo "::error::dist/ no coincide con lo que sale de compilar src/."; exit 1; }
