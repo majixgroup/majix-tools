@@ -419,6 +419,35 @@ const es = {
   "wid.sc.sin": "Search Console aún no está configurado: ábrelo en su pestaña.",
   "wid.tr.espera": "Esperando",
   "wid.tr.envios": (enviadas: number, fallos: number) => `${enviadas} enviadas · ${fallos} fallos`,
+  "tab.auditoria": "Auditoría",
+  "tab.auditoria.desc": "Presupuestos de rendimiento y comprobaciones de tu web",
+  "aud.presupuestos": "Presupuestos",
+  "aud.m.lcp": "LCP",
+  "aud.m.cls": "CLS",
+  "aud.m.inp": "INP",
+  "aud.m.ttfb": "TTFB",
+  "aud.m.peticiones": "Peticiones",
+  "aud.m.kb": "Peso transferido",
+  "aud.m.errores": "Errores de consola",
+  "aud.pres.intro":
+    "Pon un límite a cada métrica y la herramienta te avisa en cuanto una carga lo pasa. Los de las Web Vitals vienen con los umbrales «buenos» de Google; el resto, tú decides. Se guardan en este navegador.",
+  "aud.pres.todoOk": "Esta carga está dentro de todos tus presupuestos.",
+  "aud.pres.resumen": (n: number) => (n === 1 ? "1 presupuesto excedido en esta carga." : `${n} presupuestos excedidos en esta carga.`),
+  "aud.pres.col.metrica": "Métrica",
+  "aud.pres.col.ahora": "Esta carga",
+  "aud.pres.col.estado": "Estado",
+  "aud.pres.col.mediana": "Frente a la mediana",
+  "aud.pres.limite": "Límite",
+  "aud.pres.ok": "Dentro",
+  "aud.pres.excedido": "Excedido",
+  "aud.pres.sinDato": "Sin dato",
+  "aud.pres.sinLimite": "Sin límite",
+  "aud.pres.igual": "Igual",
+  "aud.pres.medianaAyuda": (n: number) =>
+    n === 0
+      ? "Aún no hay cargas anteriores guardadas con las que comparar: se guardan al salir de cada página."
+      : `La comparación es con la mediana de tus ${n} cargas guardadas; en naranja, peor que lo habitual.`,
+  "aud.pres.restablecer": "Valores por defecto",
 };
 
 type Textos = {
@@ -808,6 +837,35 @@ const en: Textos = {
   "wid.sc.sin": "Search Console is not set up yet: open its tab.",
   "wid.tr.espera": "Waiting",
   "wid.tr.envios": (enviadas: number, fallos: number) => `${enviadas} sent · ${fallos} failed`,
+  "tab.auditoria": "Audit",
+  "tab.auditoria.desc": "Performance budgets and checks for your site",
+  "aud.presupuestos": "Budgets",
+  "aud.m.lcp": "LCP",
+  "aud.m.cls": "CLS",
+  "aud.m.inp": "INP",
+  "aud.m.ttfb": "TTFB",
+  "aud.m.peticiones": "Requests",
+  "aud.m.kb": "Transferred weight",
+  "aud.m.errores": "Console errors",
+  "aud.pres.intro":
+    "Set a limit for each metric and the tool warns you as soon as a load goes over it. The Web Vitals come with Google's \"good\" thresholds; the rest is up to you. Saved in this browser.",
+  "aud.pres.todoOk": "This load is within all your budgets.",
+  "aud.pres.resumen": (n: number) => (n === 1 ? "1 budget exceeded in this load." : `${n} budgets exceeded in this load.`),
+  "aud.pres.col.metrica": "Metric",
+  "aud.pres.col.ahora": "This load",
+  "aud.pres.col.estado": "Status",
+  "aud.pres.col.mediana": "Versus the median",
+  "aud.pres.limite": "Limit",
+  "aud.pres.ok": "Within",
+  "aud.pres.excedido": "Exceeded",
+  "aud.pres.sinDato": "No data",
+  "aud.pres.sinLimite": "No limit",
+  "aud.pres.igual": "Same",
+  "aud.pres.medianaAyuda": (n: number) =>
+    n === 0
+      ? "There are no earlier loads saved to compare with yet: they are saved when you leave each page."
+      : `The comparison is with the median of your ${n} saved loads; orange means worse than usual.`,
+  "aud.pres.restablecer": "Default values",
 };
 
 export type Clave = keyof typeof es;
