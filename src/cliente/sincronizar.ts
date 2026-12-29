@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { medidas } from "./medidor";
 import { resumenCarga } from "./monitor";
 import { fpsMedios } from "./fps";

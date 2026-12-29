@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import "./monitor";
 import { medidas } from "./medidor";
 import { guardarMuestra } from "./historial";

@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { execFile } from "node:child_process";
 import { readdir, stat } from "node:fs/promises";
 import { join } from "node:path";

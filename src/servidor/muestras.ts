@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 /* ---------------------------------------------------------------------- *
  * QUÉ SALE DE TU ORDENADOR — la lista blanca de lo que se envía a MAJIX
  *

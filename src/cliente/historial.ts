@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 /* ---------------------------------------------------------------------- *
  * EL HISTORIAL DE CARGAS — de donde salen las gráficas del Dashboard
  *

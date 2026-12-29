@@ -27,6 +27,7 @@ La carpeta `dist/` se confirma en el repositorio a propósito (la instalación d
 - Pruebas verdes (`npm test` y `npm run test:integracion`) y sin errores de `npm run typecheck`.
 - Textos de la interfaz en español e inglés (`src/cliente/idioma.tsx`, `src/cli/textos.ts`), con registro profesional.
 - Sin dependencias nuevas en tiempo de ejecución sin discutirlo antes: el paquete debe seguir sin ninguna.
+- Cada fichero de `src/` y `scripts/` empieza con la cabecera de MAJIX: `npm run marca` la añade y `npm test` comprueba que no falte.
 
 ## English
 

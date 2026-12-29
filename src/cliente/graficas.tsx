@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /* ---------------------------------------------------------------------- *

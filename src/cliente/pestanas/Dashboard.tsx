@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { useEffect, useMemo, useState } from "react";
 import { ExternalLink, LineChart, Plug, Radio, Trash2 } from "lucide-react";
 import {

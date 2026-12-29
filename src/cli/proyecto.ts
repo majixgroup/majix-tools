@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 

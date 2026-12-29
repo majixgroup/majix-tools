@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { useState, useSyncExternalStore } from "react";
 import { AlertCircle, AlertTriangle, Trash2 } from "lucide-react";
 import {

@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 /* ---------------------------------------------------------------------- *
  * LOS TEXTOS DE LA CLI — español e inglés
  *

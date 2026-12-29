@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertCircle, Check, Copy, ExternalLink, Loader2, RefreshCw, Search } from "lucide-react";
 import { GraficaLineas } from "../graficas";

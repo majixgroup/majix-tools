@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { useState, type FormEvent } from "react";
 import { AlertCircle, Check, ChevronDown, Loader2, Radar, ShieldCheck, X as XIcon } from "lucide-react";
 import { API } from "../proyecto";

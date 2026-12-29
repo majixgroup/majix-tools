@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 /* ---------------------------------------------------------------------- *
  * LOS CAMBIOS QUE HACE LA CLI EN TUS FICHEROS — funciones puras
  *

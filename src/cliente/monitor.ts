@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 /* ---------------------------------------------------------------------- *
  * EL GRABADOR DE CONSOLA Y RED — no es un componente, es estado compartido
  *

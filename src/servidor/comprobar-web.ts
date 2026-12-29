@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { lookup as resolverDns, type LookupAddress } from "node:dns";
 import { request as peticionHttp, type IncomingMessage } from "node:http";
 import { request as peticionHttps } from "node:https";

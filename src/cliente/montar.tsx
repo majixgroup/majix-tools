@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { StrictMode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import Panel from "./Panel";
