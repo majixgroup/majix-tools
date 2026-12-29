@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   BookOpen,
+  FileDown,
   FolderTree,
   Gauge,
   Globe2,
@@ -25,6 +26,9 @@ import ConsolaYRed from "./pestanas/ConsolaYRed";
 import Rutas from "./pestanas/Rutas";
 import OtrasWebs from "./pestanas/OtrasWebs";
 import Cuenta from "./pestanas/Cuenta";
+import Informes from "./pestanas/Informes";
+import { BloqueoPlan, Candado } from "./Candado";
+import { incluye, type FuncionId } from "./planes";
 import PantallaSesion from "./PantallaSesion";
 import { useSesion } from "./sesion";
 import { COLOR_NIVEL, UMBRALES, nivelDe, peorNivel } from "./metricas";
@@ -55,6 +59,7 @@ type PestanaId =
   | "consola"
   | "rutas"
   | "otras-webs"
+  | "informes"
   | "cuenta";
 
 const PESTANAS: {
@@ -62,6 +67,8 @@ const PESTANAS: {
   etiqueta: Clave;
   descripcion: Clave;
   Icono: LucideIcon;
+  /** Si es de pago, la función del catálogo de `planes.ts`: sin ella en tu plan, la pestaña enseña el candado. */
+  funcion?: FuncionId;
 }[] = [
   {
     id: "dashboard",
@@ -80,6 +87,7 @@ const PESTANAS: {
     etiqueta: "tab.searchConsole",
     descripcion: "tab.searchConsole.desc",
     Icono: Search,
+    funcion: "searchConsole",
   },
   {
     id: "archivos",
@@ -104,6 +112,13 @@ const PESTANAS: {
     etiqueta: "tab.otrasWebs",
     descripcion: "tab.otrasWebs.desc",
     Icono: Globe2,
+  },
+  {
+    id: "informes",
+    etiqueta: "tab.informes",
+    descripcion: "tab.informes.desc",
+    Icono: FileDown,
+    funcion: "informes",
   },
   {
     id: "cuenta",
@@ -334,8 +349,9 @@ export default function Panel() {
                   <Logo className="h-6 w-6" />
                 </a>
                 <span aria-hidden className="mb-1 h-px w-7 bg-white/[0.08]" />
-                {PESTANAS.map(({ id, etiqueta, Icono }) => {
+                {PESTANAS.map(({ id, etiqueta, Icono, funcion }) => {
                   const activa = pestana === id;
+                  const bloqueada = funcion ? !incluye(sesion.plan, funcion) : false;
                   return (
                     <button
                       key={id}
@@ -366,6 +382,14 @@ export default function Panel() {
                             : "text-foreground/45 group-hover:text-foreground/85"
                         }`}
                       />
+                      {bloqueada && (
+                        <span
+                          aria-hidden
+                          className="absolute right-[3px] top-[3px] grid h-[14px] w-[14px] place-items-center rounded-full border border-white/[0.18] bg-[#16131f] text-[color:var(--brand-soft)]"
+                        >
+                          <Candado className="h-[8px] w-[8px]" />
+                        </span>
+                      )}
                       {/* El nombre, al pasar el ratón: una columna de iconos
                           sin etiquetas obliga a adivinar. En pantallas
                           táctiles no hay "pasar por encima": no se enseña. */}
@@ -464,7 +488,9 @@ export default function Panel() {
                       exit={reducido ? undefined : { opacity: 0, x: -10 }}
                       transition={{ duration: 0.18, ease: CURVA }}
                     >
-                      {pestana === "dashboard" ? (
+                      {actual.funcion && !incluye(sesion.plan, actual.funcion) ? (
+                        <BloqueoPlan funcion={actual.funcion} />
+                      ) : pestana === "dashboard" ? (
                         <Dashboard m={m} />
                       ) : pestana === "rendimiento" ? (
                         <Rendimiento m={m} />
@@ -476,6 +502,8 @@ export default function Panel() {
                         <ConsolaYRed />
                       ) : pestana === "rutas" ? (
                         <Rutas />
+                      ) : pestana === "informes" ? (
+                        <Informes />
                       ) : pestana === "cuenta" ? (
                         <Cuenta />
                       ) : (

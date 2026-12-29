@@ -138,9 +138,12 @@ export default defineConfig({
     ".env.example": "VITE_API=https://api.ejemplo.com\n",
   });
   execFileSync("git", ["init", "-q"], { cwd: app });
+  /* Vite va fijado a la versión con la que se prueba este repositorio (la del package-lock): «la última» puede
+     traer dependencias que el registro de npm todavía no sirve, y entonces la prueba fallaría por culpa de npm. */
+  const versionVite = JSON.parse(readFileSync(join(PAQUETE, "package-lock.json"), "utf8")).packages["node_modules/vite"].version;
   execFileSync(
     "npm",
-    ["install", "--prefer-offline", "--no-audit", "--no-fund", "--loglevel=error", "react", "react-dom", "vite", "@vitejs/plugin-react"],
+    ["install", "--prefer-offline", "--no-audit", "--no-fund", "--loglevel=error", "react", "react-dom", `vite@${versionVite}`, "@vitejs/plugin-react"],
     { cwd: app, stdio: "inherit" },
   );
   comprobar(existsSync(join(app, "node_modules", "vite")), "dependencias instaladas");
