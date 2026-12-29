@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   BookOpen,
+  ClipboardCheck,
   FileDown,
   LayoutGrid,
   FolderTree,
@@ -29,6 +30,8 @@ import OtrasWebs from "./pestanas/OtrasWebs";
 import Cuenta from "./pestanas/Cuenta";
 import Informes from "./pestanas/Informes";
 import GaleriaWidgets from "./pestanas/Widgets";
+import Auditoria from "./pestanas/Auditoria";
+import { useAuditoria } from "./auditoria/usar-excedidos";
 import CapaWidgets from "./widgets/Capa";
 import { BloqueoPlan, Candado } from "./Candado";
 import { incluye, type FuncionId } from "./planes";
@@ -62,6 +65,7 @@ type PestanaId =
   | "consola"
   | "rutas"
   | "otras-webs"
+  | "auditoria"
   | "widgets"
   | "informes"
   | "cuenta";
@@ -116,6 +120,12 @@ const PESTANAS: {
     etiqueta: "tab.otrasWebs",
     descripcion: "tab.otrasWebs.desc",
     Icono: Globe2,
+  },
+  {
+    id: "auditoria",
+    etiqueta: "tab.auditoria",
+    descripcion: "tab.auditoria.desc",
+    Icono: ClipboardCheck,
   },
   {
     id: "widgets",
@@ -237,6 +247,7 @@ export default function Panel() {
   );
   const yaCargado = useRef(false);
   const m = useMetricas();
+  const avisos = useAuditoria(m).excedidos.length;
   const { sesion } = useSesion();
   /* Sin sesión, el panel entero es la puerta de entrada: no hay herramientas que usar. */
   const conectada = sesion?.estado === "conectada";
@@ -394,6 +405,13 @@ export default function Panel() {
                             : "text-foreground/45 group-hover:text-foreground/85"
                         }`}
                       />
+                      {id === "auditoria" && avisos > 0 && (
+                        <span
+                          aria-hidden
+                          className="absolute right-[7px] top-[7px] h-2 w-2 rounded-full bg-[#ff5470]"
+                          style={{ boxShadow: "0 0 6px #ff5470" }}
+                        />
+                      )}
                       {bloqueada && (
                         <span
                           aria-hidden
@@ -514,6 +532,8 @@ export default function Panel() {
                         <ConsolaYRed />
                       ) : pestana === "rutas" ? (
                         <Rutas />
+                      ) : pestana === "auditoria" ? (
+                        <Auditoria m={m} />
                       ) : pestana === "widgets" ? (
                         <GaleriaWidgets />
                       ) : pestana === "informes" ? (
