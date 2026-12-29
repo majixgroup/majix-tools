@@ -8,7 +8,8 @@
 
 - [ ] `npm run typecheck` — 0 errores
 - [ ] `npm test` y `npm run test:integracion` — en verde
-- [ ] `npm run build` ejecutado y los cambios de `dist/` incluidos en el PR
+- [ ] Tamaño: el PR no supera las **1000 líneas** de código fuente (sin contar `dist/`, `package-lock.json` ni capturas). Si es mayor, se divide
+- [ ] `dist/` **no** se toca en este PR: solo se regenera en los PR de versión («release»)
 - [ ] Probado a mano en: <!-- proyecto Vite, gestor de paquetes, Node… -->
 
 ## Antes de fusionar
@@ -18,4 +19,4 @@
 - [ ] Sin dependencias nuevas en tiempo de ejecución (el paquete no tiene ninguna)
 - [ ] Sin secretos en el diff
 - [ ] **Labels:** un tipo (`bug` / `feature` / `docs` / `chore` / `ci`), el área si aplica y una prioridad
-- [ ] Si cambia el comportamiento: versión nueva en `package.json` y `CHANGELOG.md` (las etiquetas publicadas no se mueven)
+- [ ] Si cambia el comportamiento: entrada en `CHANGELOG.md` (la versión nueva y `dist/` se suben en el PR de versión; las etiquetas publicadas no se mueven)

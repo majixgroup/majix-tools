@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Solo versiones con al menos 7 días de vida (política de dependencias de MAJIX).
+    cooldown:
+      default-days: 7
+    groups:
+      menores-y-parches:
+        update-types: [minor, patch]
+    labels: [chore]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels: [ci]

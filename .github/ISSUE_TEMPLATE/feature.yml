@@ -1,0 +1,24 @@
+name: Propuesta / Feature request
+description: Una idea para mejorar MAJIX Tools / An idea to improve MAJIX Tools
+labels: [feature]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué problema resuelve / What problem it solves
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Cómo lo imaginas / How you imagine it
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas que has valorado / Alternatives you considered
+  - type: markdown
+    attributes:
+      value: |
+        Los pagos y las claves nunca van dentro de la herramienta: los planes se contratan en majixlab.com. / Payments and keys never live inside the tool: plans are bought on majixlab.com.

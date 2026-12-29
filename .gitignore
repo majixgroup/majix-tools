@@ -3,3 +3,6 @@ node_modules/
 *.tgz
 .DS_Store
 test/.tmp/
+
+# AGENTS.md sí va en el repositorio, aunque tu configuración global de git lo ignore.
+!AGENTS.md
