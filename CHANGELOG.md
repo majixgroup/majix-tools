@@ -27,7 +27,7 @@ Todavía sin publicar en npm. Cambia lo que se explica en «Privacidad»: ahora 
 - Nueva pestaña **Cuenta**: sesión, plan y la bitácora de cada envío a MAJIX, tal cual salió.
 - El token vive solo en el servidor de desarrollo, en un fichero de permisos 600 de la carpeta de configuración (fuera del proyecto); el navegador nunca lo ve y MAJIX solo guarda su hash.
 - Los endpoints exigen ahora que la petición venga de la propia web (se rechaza también `Sec-Fetch-Site: same-site`) y, para lo que cambia algo, la cabecera `X-Majix-Tools`.
-- Quitada la tarjeta «Tendencia de ingresos» (Stripe) y el conector de Stripe de la hoja de ruta.
+- Sin pagos ni conectores de cobro dentro de la herramienta: tampoco tarjetas de ingresos.
 - `majix-tools doctor` dice si has iniciado sesión y con qué plan.
 
 ## 0.1.0 · preview — 2026-09-27

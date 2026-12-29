@@ -1,0 +1,7 @@
+# Texto siempre con saltos de línea LF, en cualquier sistema.
+* text=auto eol=lf
+
+# dist/ es código generado por `npm run build`: GitHub lo pliega en los diffs y no cuenta en las estadísticas del lenguaje.
+dist/** linguist-generated=true
+package-lock.json linguist-generated=true
+docs/capturas/** linguist-generated=true

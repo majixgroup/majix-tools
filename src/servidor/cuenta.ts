@@ -14,7 +14,7 @@ import {
  *
  * MAJIX Tools se instala en TU ordenador, pero para usarla hay que iniciar
  * sesión con tu cuenta de MAJIX. No te pide la contraseña: usa el «código de
- * dispositivo» (como GitHub CLI o Stripe CLI).
+ * dispositivo» (como GitHub CLI).
  *
  *   1. Enseña un código corto («BCDF-GHJK») y una dirección de majixlab.com.
  *   2. Tú abres esa dirección con tu cuenta, ves QUÉ se está conectando y lo
