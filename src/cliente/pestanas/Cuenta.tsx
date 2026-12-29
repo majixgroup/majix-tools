@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { CircleAlert, ExternalLink, Loader2, LogOut, RefreshCw, ShieldCheck, WifiOff } from "lucide-react";
 import type { EntradaBitacora } from "../../servidor/cuenta";
 import { API, PROYECTO } from "../proyecto";
-import { useIdioma, type Clave } from "../idioma";
+import { useIdioma } from "../idioma";
 import { useSesion } from "../sesion";
+import { PLAN_CLAVE } from "../planes";
+import FuncionesPlan from "../FuncionesPlan";
 
 /* ---------------------------------------------------------------------- *
  * LA PESTAÑA "CUENTA" — tu sesión, tu plan y, sobre todo, lo que se envía
@@ -15,12 +17,6 @@ import { useSesion } from "../sesion";
  * ---------------------------------------------------------------------- */
 
 type Bitacora = { entradas: EntradaBitacora[]; ultimas: Record<string, string> };
-
-const PLAN_CLAVE = {
-  libre: "cuenta.plan.libre",
-  plus: "cuenta.plan.plus",
-  pro: "cuenta.plan.pro",
-} as const satisfies Record<string, Clave>;
 
 /* Libre, neutro; Plus, el violeta de la casa; Pro, el único con oro («el oro es solo para lo mejor»). */
 const ESTILO_PLAN = {
@@ -171,6 +167,8 @@ export default function Cuenta() {
           </div>
         </section>
       </div>
+
+      <FuncionesPlan plan={plan} />
 
       {!sesion.enVivo && (
         <p

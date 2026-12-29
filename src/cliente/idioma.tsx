@@ -346,11 +346,41 @@ const es = {
   "dash.vivo.libre":
     "Con el plan Libre, las mediciones permanecen en este equipo. Con Plus o Pro se muestran en tiempo real en tu panel de MAJIX y se contrastan con tu dominio publicado.",
   "dash.vivo.ver": "Ver planes",
-  "gsc.plan.titulo": "Search Console forma parte de los planes de pago",
-  "gsc.plan.texto":
-    "Con Plus o Pro consultas aquí tus clics, impresiones, CTR y posición, que además se muestran día a día en tu panel de MAJIX. El pago se realiza en la web y la activación es automática.",
-  "gsc.plan.ver": "Ver planes",
-  "gsc.plan.comprobar": "Ya he contratado el plan: comprobar",
+  "tab.informes": "Informes",
+  "tab.informes.desc": "Descarga tus mediciones locales en CSV o JSON",
+  "fn.medicion": "Medición local: Web Vitals, FPS, red, consola y archivos",
+  "fn.medicion.texto":
+    "El panel completo en tu equipo, con tu cuenta y sin enviar ninguna medición a MAJIX.",
+  "fn.searchConsole": "Search Console",
+  "fn.searchConsole.texto":
+    "Clics, impresiones, CTR y posición de tu web en Google, aquí y día a día en tu panel de MAJIX.",
+  "fn.tiempoReal": "Tiempo real en tu panel de MAJIX y contraste con tu dominio",
+  "fn.tiempoReal.texto":
+    "Cada carga de tu web aparece en tu panel de MAJIX y se compara con tu dominio publicado.",
+  "fn.informes": "Informes descargables (CSV y JSON)",
+  "fn.informes.texto":
+    "Descarga el historial de mediciones de tu web para analizarlo en una hoja de cálculo o compartirlo con tu equipo.",
+  "fn.crm": "CRM propio de MAJIX Tools",
+  "fn.crm.texto":
+    "Gestiona los contactos y los proyectos de tus clientes sin salir de tu panel de MAJIX.",
+  "cuenta.incluye": "Qué incluye tu plan",
+  "candado.delPlan": (plan: string) => `Función del plan ${plan}`,
+  "candado.contratar": (plan: string) => `Contratar el plan ${plan}`,
+  "candado.comprobar": "Ya lo he contratado: comprobar",
+  "candado.pago":
+    "El pago se realiza en majixlab.com, nunca dentro de la herramienta. La activación es automática al volver.",
+  "candado.proximamente": "Próximamente",
+  "candado.proximamenteCorto": "Próx.",
+  "informes.intro":
+    "Resumen de las cargas medidas en este navegador y descarga del historial completo. Es una descarga local.",
+  "informes.cargas": "Cargas",
+  "informes.desde": "Primera",
+  "informes.hasta": "Última",
+  "informes.errores": "Errores",
+  "informes.vacio": "Aún no hay cargas guardadas. Navega por tu web y vuelve: se guardan al salir de cada página.",
+  "informes.csv": "Descargar CSV",
+  "informes.json": "Descargar JSON",
+  "informes.local": "La descarga se genera en tu navegador. No se envía nada a MAJIX.",
 };
 
 type Textos = {
@@ -668,15 +698,47 @@ const en: Textos = {
   "dash.vivo.libre":
     "On the Free plan, measurements stay on this computer. With Plus or Pro they are shown in real time in your MAJIX dashboard and compared with your published domain.",
   "dash.vivo.ver": "See plans",
-  "gsc.plan.titulo": "Search Console is part of the paid plans",
-  "gsc.plan.texto":
-    "With Plus or Pro you can view your clicks, impressions, CTR and position here, and they are also shown day by day in your MAJIX dashboard. Payment is made on the website and activation is automatic.",
-  "gsc.plan.ver": "See plans",
-  "gsc.plan.comprobar": "I have already subscribed: check",
+  "tab.informes": "Reports",
+  "tab.informes.desc": "Download your local measurements as CSV or JSON",
+  "fn.medicion": "Local measurement: Web Vitals, FPS, network, console and files",
+  "fn.medicion.texto":
+    "The full panel on your machine, with your account and without sending any measurement to MAJIX.",
+  "fn.searchConsole": "Search Console",
+  "fn.searchConsole.texto":
+    "Clicks, impressions, CTR and position of your site on Google, here and day by day in your MAJIX dashboard.",
+  "fn.tiempoReal": "Real time in your MAJIX dashboard and comparison with your domain",
+  "fn.tiempoReal.texto":
+    "Every page load of your site appears in your MAJIX dashboard and is compared with your published domain.",
+  "fn.informes": "Downloadable reports (CSV and JSON)",
+  "fn.informes.texto":
+    "Download your site's measurement history to analyse it in a spreadsheet or share it with your team.",
+  "fn.crm": "MAJIX Tools' own CRM",
+  "fn.crm.texto":
+    "Manage your clients' contacts and projects without leaving your MAJIX dashboard.",
+  "cuenta.incluye": "What your plan includes",
+  "candado.delPlan": (plan: string) => `${plan} plan feature`,
+  "candado.contratar": (plan: string) => `Get the ${plan} plan`,
+  "candado.comprobar": "I have already subscribed: check",
+  "candado.pago":
+    "Payment is made on majixlab.com, never inside the tool. Activation is automatic when you come back.",
+  "candado.proximamente": "Coming soon",
+  "candado.proximamenteCorto": "Soon",
+  "informes.intro":
+    "Summary of the loads measured in this browser and download of the full history. It is a local download.",
+  "informes.cargas": "Loads",
+  "informes.desde": "First",
+  "informes.hasta": "Last",
+  "informes.errores": "Errors",
+  "informes.vacio": "No loads saved yet. Browse your site and come back: they are saved when you leave each page.",
+  "informes.csv": "Download CSV",
+  "informes.json": "Download JSON",
+  "informes.local": "The download is generated in your browser. Nothing is sent to MAJIX.",
 };
 
 export type Clave = keyof typeof es;
 type Valor<K extends Clave> = Textos[K];
+/** Las claves cuyo texto es una cadena (las que se pueden pintar directamente). */
+export type ClaveTexto = { [K in Clave]: Textos[K] extends string ? K : never }[Clave];
 
 const DICCIONARIOS: Record<Idioma, Textos> = { es: es as Textos, en };
 const CLAVE_ALMACEN = "majix-tools:idioma";

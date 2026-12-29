@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertCircle, Check, Copy, ExternalLink, Loader2, RefreshCw, Search } from "lucide-react";
+import { AlertCircle, Check, Copy, Loader2, RefreshCw, Search } from "lucide-react";
+import { BloqueoPlan } from "../Candado";
 import { GraficaLineas } from "../graficas";
-import { API, PROYECTO } from "../proyecto";
-import { useSesion } from "../sesion";
+import { API } from "../proyecto";
 import { useIdioma, type Clave } from "../idioma";
 
 /* ---------------------------------------------------------------------- *
@@ -185,7 +185,6 @@ export default function SearchConsole() {
      Cada petición nueva aborta la anterior. */
   const enCurso = useRef<AbortController | null>(null);
   const [requierePlan, setRequierePlan] = useState(false);
-  const { refrescar } = useSesion();
   const cargar = useCallback(async (d: number) => {
     enCurso.current?.abort();
     const control = new AbortController();
@@ -216,38 +215,7 @@ export default function SearchConsole() {
   useEffect(() => () => enCurso.current?.abort(), []);
 
   if (requierePlan) {
-    return (
-      <div className="mx-auto max-w-[560px] px-5 py-8">
-        <span
-          className="grid h-11 w-11 place-items-center rounded-[12px] border text-[color:var(--brand-soft)]"
-          style={{ borderColor: "color-mix(in oklab, var(--brand-soft) 45%, transparent)", background: "color-mix(in oklab, var(--brand) 18%, transparent)" }}
-        >
-          <Search className="h-5 w-5" aria-hidden />
-        </span>
-        <p className="mt-4 text-[17px] font-bold text-foreground">{t("gsc.plan.titulo")}</p>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">{t("gsc.plan.texto")}</p>
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          <a
-            href={PROYECTO.planes}
-            target="_blank"
-            rel="noreferrer"
-            className="pulsable inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-semibold text-white"
-            style={{ background: "var(--brand)" }}
-          >
-            {t("gsc.plan.ver")} <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-          </a>
-          <button
-            onClick={async () => {
-              await refrescar();
-              void cargar(dias);
-            }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] px-4 py-2 text-[12.5px] font-semibold text-foreground/80 transition-colors hover:bg-white/[0.07] hover:text-foreground"
-          >
-            <RefreshCw className="h-3.5 w-3.5" aria-hidden /> {t("gsc.plan.comprobar")}
-          </button>
-        </div>
-      </div>
-    );
+    return <BloqueoPlan funcion="searchConsole" alComprobar={() => void cargar(dias)} />;
   }
 
   if (cargando && !datos) {
