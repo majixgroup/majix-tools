@@ -60,6 +60,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
+    "marca": "node scripts/marca.mjs",
     "test": "npm run build && node --test test/*.test.mjs",
     "test:integracion": "npm run build && node test/integracion.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run test:integracion"

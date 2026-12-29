@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { createHash } from "node:crypto";
 import { chmod, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";

@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 /* ---------------------------------------------------------------------- *
  * CONSTRUIR EL PAQUETE — `npm run build`
  *
@@ -63,6 +64,9 @@ const cssComoTexto = {
   },
 };
 
+/* La marca de MAJIX al principio de cada paquete (el cliente la lleva minificada, con `/*!`, para que sobreviva). */
+const MARCA = `/*! MAJIX Tools v${version} · © MAJIX · MIT · https://majixlab.com/open-source/majix-tools */`;
+
 const comun = {
   bundle: true,
   format: "esm",
@@ -86,9 +90,7 @@ await build({
   minify: true,
   plugins: [cssComoTexto],
   define: { ...comun.define, "process.env.NODE_ENV": '"production"' },
-  banner: {
-    js: `/*! MAJIX Tools v${version} · MIT · https://majixlab.com/open-source/majix-tools — solo desarrollo */`,
-  },
+  banner: { js: `${MARCA.slice(0, -3)}— solo desarrollo */` },
 });
 
 await build({
@@ -97,6 +99,7 @@ await build({
   outfile: join(DIST, "vite.js"),
   platform: "node",
   packages: "external",
+  banner: { js: MARCA },
 });
 /* La misma pieza en CommonJS, para quien tenga un `vite.config.cjs` y un
    Node que no pueda hacer `require()` de un módulo ESM. */
@@ -107,6 +110,7 @@ await build({
   platform: "node",
   format: "cjs",
   packages: "external",
+  banner: { js: MARCA },
 });
 
 await build({
@@ -115,7 +119,7 @@ await build({
   outfile: join(DIST, "cli.js"),
   platform: "node",
   packages: "external",
-  banner: { js: "#!/usr/bin/env node" },
+  banner: { js: `#!/usr/bin/env node\n${MARCA}` },
 });
 chmodSync(join(DIST, "cli.js"), 0o755);
 

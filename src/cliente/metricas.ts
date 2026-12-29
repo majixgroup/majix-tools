@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 /* ---------------------------------------------------------------------- *
  * LAS MÉTRICAS — umbrales, niveles, puntuación y tipos
  *

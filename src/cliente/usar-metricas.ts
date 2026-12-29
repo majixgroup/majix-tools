@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { medidas, suscribirMedidas } from "./medidor";
 import { registrarFps } from "./fps";

@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { inpDe, navegacion, soportado, type Metricas } from "./metricas";
 
 /* ---------------------------------------------------------------------- *

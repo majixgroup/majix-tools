@@ -1,3 +1,4 @@
+// © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { useEffect, useState } from "react";
 import { CircleAlert, ExternalLink, Loader2, LogOut, RefreshCw, ShieldCheck, WifiOff } from "lucide-react";
 import type { EntradaBitacora } from "../../servidor/cuenta";
