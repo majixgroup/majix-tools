@@ -1,16 +1,25 @@
 <div align="center">
 
+<img src="docs/logo.webp" alt="MAJIX" width="96" height="96">
+
 # MAJIX Tools
+
+---
 
 **Rendimiento web, del desarrollo a la producción.**
 
-Herramienta gratuita y de código abierto que mide tu web en tu propio equipo mientras la construyes: Web Vitals, FPS, red, consola y archivos. Con los planes Plus y Pro, las mediciones llegan en tiempo real a tu panel de MAJIX y se contrastan con tu dominio publicado.
+Mide tu web en tu propio equipo mientras la construyes —Web Vitals, FPS, red, consola y archivos— con un panel y widgets fijos sobre tu página. Con Plus y Pro, las mediciones llegan en tiempo real a tu panel de MAJIX y se contrastan con tu dominio publicado.
 
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-7b39fc)](LICENSE)
+[![CI](https://github.com/majixgroup/majix-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/majixgroup/majix-tools/actions/workflows/ci.yml)
 [![Versión](https://img.shields.io/badge/versi%C3%B3n-0.2.2%20preview-a484d7)](CHANGELOG.md)
+[![GitHub stars](https://img.shields.io/github/stars/majixgroup/majix-tools?style=flat&color=7b39fc)](https://github.com/majixgroup/majix-tools/stargazers)
+
 [![Vite 5+](https://img.shields.io/badge/Vite-%E2%89%A5%205-646cff)](https://vite.dev)
 [![Node 18.18+](https://img.shields.io/badge/Node-%E2%89%A5%2018.18-339933)](https://nodejs.org)
 [![Cero bytes en producción](https://img.shields.io/badge/producci%C3%B3n-0%20bytes-3ddc84)](#privacidad-y-seguridad)
+
+**[Descubre MAJIX Tools en majixlab.com](https://majixlab.com/open-source/majix-tools)**
 
 [Documentación](https://majixlab.com/open-source/majix-tools/docs) · [Planes](https://majixlab.com/open-source/majix-tools/planes) · [English](README.en.md) · [Para asistentes de IA](AGENTS.md)
 
@@ -75,7 +84,7 @@ MAJIX Tools se utiliza con tu cuenta de MAJIX, la misma de [majixlab.com](https:
 </tr>
 <tr>
 <td><b>1.</b> Abre tu web en desarrollo: antes de mostrar nada, MAJIX Tools presenta la pantalla de inicio de sesión. Pulsa <b>Iniciar sesión</b>.</td>
-<td><b>2.</b> Aparece el código (<code>BCDF-GHJK</code>) y se abre sola <code>majixlab.com/devtool/conectar</code> en otra pestaña. Inicia sesión con tu cuenta, comprueba que el código coincide, indica opcionalmente el dominio publicado de tu web y pulsa <b>Conectar</b>. El panel se abre solo.</td>
+<td><b>2.</b> Aparece el código (<code>BCDF-GHJK</code>) y se abre sola <code>majixlab.com/devtool/conectar</code> en otra pestaña. Si aún no tienes sesión, la página te pide iniciarla en <code>login.majixlab.com</code>. Con tu cuenta, comprueba que el código coincide, indica opcionalmente el dominio publicado de tu web y pulsa <b>Conectar</b>. El panel se abre solo.</td>
 </tr>
 </table>
 
@@ -92,6 +101,8 @@ Sin sesión no hay panel, ni botón, ni menú: solo esa pantalla, y los endpoint
 | **Consola y red** | Errores, avisos y cada petición, registrados sin modificar tu código |
 | **Rutas** | Los enlaces de la página y las direcciones de tu `sitemap.xml` |
 | **Otras webs** | Informe HTTP de cualquier dirección: respuesta, cabeceras, seguridad y peso |
+| **Widgets** | Tarjetas fijas sobre tu web (Web Vitals, FPS, errores, red, Search Console, tiempo real), arrastrables a las cuatro esquinas |
+| **Informes** | Descarga tu historial de mediciones en CSV o JSON (plan Pro) |
 | **Cuenta** | Sesión, plan y registro exacto de lo que se envía a MAJIX |
 
 <table>
@@ -107,6 +118,20 @@ Sin sesión no hay panel, ni botón, ni menú: solo esa pantalla, y los endpoint
 
 La medición local utiliza `PerformanceObserver`, la misma API que emplean Chrome, Lighthouse y la biblioteca `web-vitals` de Google. El panel carga en dos tiempos (unos 8 KB al principio y el resto cuando el navegador está libre) dentro de un Shadow DOM, para no alterar lo que mide ni heredar el CSS de tu web.
 
+## Widgets
+
+Tarjetas pequeñas que se quedan **fijas sobre tu web** mientras la desarrollas: Web Vitals, FPS, errores de consola, red y, con Plus o Pro, Search Console y el estado del tiempo real. Se eligen en la pestaña **Widgets**, se arrastran por la cabecera y se pegan a la esquina más cercana (también se mueven con las flechas del teclado). No interceptan clics y se recuerdan en tu navegador.
+
+<img src="docs/capturas/widgets-es.webp" alt="Widgets de MAJIX Tools fijos en las esquinas de una web en desarrollo: Web Vitals, tiempo real, errores de consola, red y Search Console" width="860">
+
+## Funciones de pago con candado
+
+Lo que pertenece a un plan de pago no se esconde: aparece con un **candado**, y al abrirlo una pantalla explica de qué plan es y ofrece el botón para contratarlo en majixlab.com. El plan se lee de tu cuenta; la herramienta nunca cobra.
+
+<img src="docs/capturas/candado-es.webp" alt="Pantalla de una función del plan Plus con candado, el botón para contratar el plan y el aviso de que el pago se realiza en majixlab.com" width="860">
+
+> Honestidad sobre el código abierto: este cliente es MIT y se puede modificar, así que el candado de la interfaz es una cortesía. Lo que de verdad depende del plan es lo que está en los servidores de MAJIX: la monitorización en tiempo real, el contraste con el dominio publicado y el historial.
+
 ## Planes
 
 El plan Libre mide únicamente en tu equipo: **no envía ninguna medición a MAJIX**. Los planes de pago añaden la monitorización en tiempo real y el contraste con el dominio publicado.
@@ -118,11 +143,13 @@ El plan Libre mide únicamente en tu equipo: **no envía ninguna medición a MAJ
 | Estadísticas en tiempo real en tu panel de MAJIX | — | ✓ | ✓ |
 | Contraste con el dominio publicado | — | ✓ | ✓ |
 | Search Console en la herramienta y en el panel | — | ✓ | ✓ |
+| Widgets de Search Console y de tiempo real | — | ✓ | ✓ |
+| Informes descargables (CSV y JSON) | — | — | ✓ |
 | Webs conectadas | 1 | 3 | 10 |
 | Historial en tu panel | — | 90 días | 12 meses |
 | CRM propio de MAJIX Tools | — | — | próximamente |
 
-La contratación se realiza en <https://majixlab.com/open-source/majix-tools/planes> con tu cuenta. **Nunca dentro de la herramienta:** no solicita tarjeta ni datos de pago. La herramienta detecta el plan en unos minutos, o de inmediato con **Comprobar el plan** en su pestaña Cuenta. Sin permanencia.
+Las funciones de pago aparecen **con un candado** en la herramienta: al abrirlas, una pantalla indica de qué plan son y un botón lleva a la página de planes. La contratación se realiza en <https://majixlab.com/open-source/majix-tools/planes> con tu cuenta. **Nunca dentro de la herramienta:** no solicita tarjeta ni datos de pago. La herramienta detecta el plan en unos minutos, o de inmediato con **Comprobar el plan** en su pestaña Cuenta. Sin permanencia.
 
 ## Monitorización en tiempo real y contraste (Plus y Pro)
 
@@ -188,7 +215,11 @@ npm run test:integracion   # de punta a punta, con un Vite real y un MAJIX simul
 
 La prueba de integración instala el paquete en un proyecto nuevo, inicia sesión contra un MAJIX simulado, comprueba que el token no aparece en nada de lo que ve el navegador, realiza la compilación de producción (0 rastros) y lo desinstala.
 
-> **Nota:** la carpeta `dist/` se publica en el repositorio a propósito, para que la instalación directa desde GitHub funcione sin compilar nada. Si modificas el código, ejecuta `npm run build` y confirma también los cambios de `dist/`.
+> **Nota:** la carpeta `dist/` se publica en el repositorio a propósito, para que la instalación directa desde GitHub funcione sin compilar nada. **No la incluyas en tus pull requests:** se regenera una sola vez, en el PR de cada versión, para que los cambios no choquen entre sí. Las normas de contribución (PR de menos de 1000 líneas) están en [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Hoja de ruta
+
+Ideas que se están valorando, **no son compromisos ni fechas**: presupuestos de rendimiento con avisos, comparación entre cargas, informes de accesibilidad y SEO básicos, análisis del peso de cada módulo, inspección de variables de entorno y cabeceras de tu servidor de desarrollo, una paleta de comandos (`⌘K`) y el CRM propio del plan Pro. Si echas algo en falta, [abre una propuesta](https://github.com/majixgroup/majix-tools/issues/new?template=feature.yml).
 
 ## Contribuir y soporte
 
