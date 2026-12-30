@@ -15,7 +15,7 @@ npx github:majixgroup/majix-tools init --dry-run    # enseña cada cambio sin to
 npx github:majixgroup/majix-tools init              # lo hace
 ```
 
-MAJIX Tools se instala **directamente desde este repositorio de GitHub**, como una dependencia de desarrollo del proyecto del usuario: no hay nada global que instalar ni ninguna aplicación aparte. `init` fija la versión a la etiqueta del repositorio (`github:majixgroup/majix-tools#v0.2.2`). Para otra fuente (un `.tgz` o una carpeta local): `--desde <ruta>`.
+MAJIX Tools se instala **directamente desde este repositorio de GitHub**, como una dependencia de desarrollo del proyecto del usuario: no hay nada global que instalar ni ninguna aplicación aparte. `init` fija la versión a la etiqueta del repositorio (`github:majixgroup/majix-tools#v0.3.0`). Para otra fuente (un `.tgz` o una carpeta local): `--desde <ruta>`.
 
 `init` detecta solo el gestor de paquetes y el tipo de proyecto. **No toca el `.env`.** Se puede repetir sin miedo, y `npx majix-tools remove` lo deshace byte a byte.
 
@@ -26,7 +26,7 @@ npm run dev                       # el del proyecto (o el que use su gestor)
 npx majix-tools doctor            # con el servidor arrancado: cada línea debe salir bien
 ```
 
-El servidor debe escribir una línea `MAJIX Tools v0.2.2: …`. Si `doctor` marca un error, lee su mensaje: dice qué línea añadir y dónde.
+El servidor debe escribir una línea `MAJIX Tools v0.3.0: …`. Si `doctor` marca un error, lee su mensaje: dice qué línea añadir y dónde.
 
 ## 4. El inicio de sesión lo hace el usuario / Signing in is the user's job
 

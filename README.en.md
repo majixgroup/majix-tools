@@ -12,7 +12,7 @@ Measure your site on your own computer while you build it —Web Vitals, FPS, ne
 
 [![MIT license](https://img.shields.io/badge/license-MIT-7b39fc)](LICENSE)
 [![CI](https://github.com/majixgroup/majix-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/majixgroup/majix-tools/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.2.2%20preview-a484d7)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.0%20preview-a484d7)](CHANGELOG.md)
 [![GitHub stars](https://img.shields.io/github/stars/majixgroup/majix-tools?style=flat&color=7b39fc)](https://github.com/majixgroup/majix-tools/stargazers)
 
 [![Vite 5+](https://img.shields.io/badge/Vite-%E2%89%A5%205-646cff)](https://vite.dev)
@@ -50,7 +50,7 @@ That is all. `init` detects your package manager (npm, pnpm, yarn or bun) and yo
 <summary><b>Manual installation, step by step</b></summary>
 
 ```bash
-npm install -D github:majixgroup/majix-tools#v0.2.2     # or: pnpm add -D · yarn add -D · bun add -d
+npm install -D github:majixgroup/majix-tools#v0.3.0     # or: pnpm add -D · yarn add -D · bun add -d
 ```
 
 ```ts
@@ -101,6 +101,7 @@ Without a session there is no panel, no button and no menu: only that screen, an
 | **Console and network** | Errors, warnings and every request, recorded without modifying your code |
 | **Routes** | The page's links and the addresses in your `sitemap.xml` |
 | **Other sites** | An HTTP report for any address: response, headers, security and weight |
+| **Audit** | Performance budgets with alerts, plus basic accessibility, SEO and security checks of the open page, each with how to fix it |
 | **Widgets** | Cards pinned over your site (Web Vitals, FPS, errors, network, Search Console, real time), draggable to any of the four corners |
 | **Reports** | Download your measurement history as CSV or JSON (Pro plan) |
 | **Account** | Session, plan and the exact record of what is sent to MAJIX |
@@ -117,6 +118,14 @@ Without a session there is no panel, no button and no menu: only that screen, an
 </table>
 
 Local measurement uses `PerformanceObserver`, the same API used by Chrome, Lighthouse and Google's `web-vitals` library. The panel loads in two stages (about 8 KB at the start and the rest when the browser is idle) inside a Shadow DOM, so it does not alter what it measures or inherit your site's CSS.
+
+## Audit
+
+One tab with four sections, all **local** (nothing is sent to MAJIX): **Budgets** (a limit per metric, with an alert and a red dot on the icon when a load goes over it, and a comparison against the median of your earlier loads), **Accessibility**, **SEO** and **Security** (the page's own headers, mixed content, `target="_blank"` without `rel`, scripts without `integrity` and the *names* — never the values — of your environment variables, to warn you about a `.env` git does not ignore or a `VITE_*` variable with a secret-looking name). Each finding says where it is and how to fix it. These are hygiene checks that can be decided from the code: they replace neither a full audit nor a penetration test.
+
+<img src="docs/capturas/auditoria-en.webp" alt="Audit tab, Accessibility section: 4 errors and 2 warnings with expandable detail" width="860">
+
+**Command palette:** `Alt+Shift+K` (deliberately not `⌘K`, which almost every site uses for its own search) opens a finder to jump to any tab or action by typing.
 
 ## Widgets
 
@@ -171,7 +180,7 @@ Each load measured in your development environment appears immediately in your M
 
 - **Sent, on any plan:** your site's name (the `name` in your `package.json`) and the MAJIX Tools version, solely to manage the session.
 - **Sent, with Plus or Pro:** for each page load, the path **without parameters or fragment**, LCP, CLS, INP, TTFB, FPS, long frames, blocking time, number of requests, KB and number of errors; and the daily Search Console totals. In addition, MAJIX periodically checks **your published domain** and queries Chrome field data.
-- **Never:** your code, your files, your keys or environment variables, full URLs, headers, cookies, your console's contents or your IP.
+- **Never:** your code, your files, your keys or the value of any environment variable (the Security section only reads the *names*, on your machine), full URLs, headers, cookies, your console's contents or your IP.
 - That list is filtered **on your computer** before sending ([`src/servidor/muestras.ts`](src/servidor/muestras.ts)) and the **Account** tab shows every submission exactly as it went out.
 - **The token** resides only in your dev server, in a 600-permission file in your configuration folder, outside the project. The browser never sees it; MAJIX keeps only its hash; it expires after 30 days without use and is revoked from your MAJIX dashboard. An automated test checks that it appears nowhere the browser can see.
 - **Zero bytes in production:** the plugin only acts with `vite serve`, and an automated test verifies it on a real build.
@@ -219,7 +228,7 @@ The integration test installs the package in a new project, signs in against a s
 
 ## Roadmap
 
-Ideas under consideration, **not commitments or dates**: performance budgets with alerts, comparison between loads, basic accessibility and SEO reports, per-module weight analysis, inspection of environment variables and headers of your dev server, a command palette (`⌘K`) and the Pro plan's own CRM. If something is missing, [open a proposal](https://github.com/majixgroup/majix-tools/issues/new?template=feature.yml).
+Ideas under consideration, **not commitments or dates**: per-module weight analysis, colour contrast and focus order in the accessibility audit, and the Pro plan's own CRM (which will live on MAJIX's servers). If something is missing, [open a proposal](https://github.com/majixgroup/majix-tools/issues/new?template=feature.yml).
 
 ## Contributing and support
 

@@ -1,3 +1,4 @@
+/*! MAJIX Tools v0.3.0 · © MAJIX · MIT · https://majixlab.com/open-source/majix-tools */
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -25,8 +26,8 @@ __export(index_exports, {
 });
 module.exports = __toCommonJS(index_exports);
 var import_vite = require("vite");
-var import_promises3 = require("node:fs/promises");
-var import_node_path3 = require("node:path");
+var import_promises4 = require("node:fs/promises");
+var import_node_path4 = require("node:path");
 
 // src/servidor/http.ts
 function enviarJson(res, estado, datos) {
@@ -513,6 +514,62 @@ async function comprobarWeb(solicitada) {
   }
 }
 
+// src/servidor/entorno.ts
+var import_node_child_process2 = require("node:child_process");
+var import_promises2 = require("node:fs/promises");
+var import_node_path2 = require("node:path");
+var import_node_util2 = require("node:util");
+var ejecutar2 = (0, import_node_util2.promisify)(import_node_child_process2.execFile);
+var MAX_BYTES = 256 * 1024;
+var esFicheroEnv = (nombre) => nombre === ".env" || nombre.startsWith(".env.");
+function nombresDeEnv(contenido) {
+  const nombres = /* @__PURE__ */ new Set();
+  for (const linea of contenido.split(/\r?\n/)) {
+    const m = linea.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=/);
+    if (m) nombres.add(m[1]);
+  }
+  return [...nombres];
+}
+async function ignoradoPorGit(raiz, nombre) {
+  try {
+    await ejecutar2("git", ["check-ignore", "-q", "--", nombre], { cwd: raiz, windowsHide: true });
+    return true;
+  } catch (e) {
+    const codigo = e.code;
+    return codigo === 1 ? false : null;
+  }
+}
+async function leerEntorno(raiz, prefijos) {
+  let entradas = [];
+  try {
+    entradas = (await (0, import_promises2.readdir)(raiz, { withFileTypes: true })).filter((e) => e.isFile() && esFicheroEnv(e.name)).map((e) => e.name);
+  } catch {
+  }
+  const ficheros = [];
+  for (const nombre of entradas.sort()) {
+    try {
+      const fichero = await (0, import_promises2.open)((0, import_node_path2.join)(raiz, nombre), "r");
+      let contenido;
+      try {
+        const buf = Buffer.alloc(MAX_BYTES + 1);
+        const { bytesRead } = await fichero.read(buf, 0, buf.length, 0);
+        if (bytesRead > MAX_BYTES) continue;
+        contenido = buf.subarray(0, bytesRead);
+      } finally {
+        await fichero.close();
+      }
+      const nombres = nombresDeEnv(contenido.toString("utf8"));
+      ficheros.push({
+        nombre,
+        ignorado: nombre === ".env.example" ? true : await ignoradoPorGit(raiz, nombre),
+        variables: nombres.map((n) => ({ nombre: n, publica: prefijos.some((p) => n.startsWith(p)) }))
+      });
+    } catch {
+    }
+  }
+  return { prefijos, ficheros };
+}
+
 // src/servidor/search-console.ts
 var import_node_crypto = require("node:crypto");
 var ErrorSearchConsole = class extends Error {
@@ -684,9 +741,9 @@ async function searchConsole(env, diasPedidos) {
 
 // src/servidor/cuenta.ts
 var import_node_crypto2 = require("node:crypto");
-var import_promises2 = require("node:fs/promises");
+var import_promises3 = require("node:fs/promises");
 var import_node_os = require("node:os");
-var import_node_path2 = require("node:path");
+var import_node_path3 = require("node:path");
 
 // src/servidor/muestras.ts
 function textoLimpio(v, max) {
@@ -777,8 +834,8 @@ function apiPermitida(valor) {
 function carpetaDeConfiguracion() {
   const manual = process.env.MAJIX_TOOLS_CONFIG_DIR;
   if (manual) return manual;
-  const base = process.platform === "win32" ? process.env.APPDATA ?? (0, import_node_path2.join)((0, import_node_os.homedir)(), "AppData", "Roaming") : process.platform === "darwin" ? (0, import_node_path2.join)((0, import_node_os.homedir)(), "Library", "Application Support") : process.env.XDG_CONFIG_HOME ?? (0, import_node_path2.join)((0, import_node_os.homedir)(), ".config");
-  return (0, import_node_path2.join)(base, "majix-tools");
+  const base = process.platform === "win32" ? process.env.APPDATA ?? (0, import_node_path3.join)((0, import_node_os.homedir)(), "AppData", "Roaming") : process.platform === "darwin" ? (0, import_node_path3.join)((0, import_node_os.homedir)(), "Library", "Application Support") : process.env.XDG_CONFIG_HOME ?? (0, import_node_path3.join)((0, import_node_os.homedir)(), ".config");
+  return (0, import_node_path3.join)(base, "majix-tools");
 }
 var RE_TOKEN = /^mjxt_[A-Za-z0-9_-]{43}$/;
 var Cuenta = class {
@@ -789,10 +846,10 @@ var Cuenta = class {
     this.ahora = op.ahora ?? Date.now;
     this.temporizadores = op.temporizadores ?? true;
     this.dir = op.dirConfig ?? carpetaDeConfiguracion();
-    this.fichero = (0, import_node_path2.join)(this.dir, "sesiones.json");
+    this.fichero = (0, import_node_path3.join)(this.dir, "sesiones.json");
     this.clave = (0, import_node_crypto2.createHash)("sha256").update(`${this.api}
 ${op.raiz}`).digest("hex").slice(0, 32);
-    this.etiqueta = textoLimpio(op.etiqueta ?? (0, import_node_path2.basename)(op.raiz), 80) || "proyecto";
+    this.etiqueta = textoLimpio(op.etiqueta ?? (0, import_node_path3.basename)(op.raiz), 80) || "proyecto";
   }
   op;
   api;
@@ -1105,7 +1162,7 @@ ${op.raiz}`).digest("hex").slice(0, 32);
   // ── El fichero de la sesión ─────────────────────────────────────────────────────────────
   async leerFichero() {
     try {
-      const j = JSON.parse(await (0, import_promises2.readFile)(this.fichero, "utf8"));
+      const j = JSON.parse(await (0, import_promises3.readFile)(this.fichero, "utf8"));
       if (j?.version === 1 && typeof j.sesiones === "object" && j.sesiones !== null) return j;
     } catch {
     }
@@ -1132,14 +1189,14 @@ ${op.raiz}`).digest("hex").slice(0, 32);
     const trabajo = async () => {
       const f = await this.leerFichero();
       cambiar(f);
-      await (0, import_promises2.mkdir)(this.dir, { recursive: true, mode: 448 });
-      await (0, import_promises2.chmod)(this.dir, 448).catch(() => {
+      await (0, import_promises3.mkdir)(this.dir, { recursive: true, mode: 448 });
+      await (0, import_promises3.chmod)(this.dir, 448).catch(() => {
       });
       const temporal = `${this.fichero}.${process.pid}.tmp`;
-      await (0, import_promises2.writeFile)(temporal, JSON.stringify(f), { mode: 384 });
-      await (0, import_promises2.chmod)(temporal, 384).catch(() => {
+      await (0, import_promises3.writeFile)(temporal, JSON.stringify(f), { mode: 384 });
+      await (0, import_promises3.chmod)(temporal, 384).catch(() => {
       });
-      await (0, import_promises2.rename)(temporal, this.fichero);
+      await (0, import_promises3.rename)(temporal, this.fichero);
     };
     this.cola = this.cola.then(trabajo, trabajo).catch(() => {
     });
@@ -1186,7 +1243,7 @@ function resumenDe(accion, cuerpo) {
 var PREFIJO = "/__majix-tools/";
 async function nombreDelProyecto(raiz) {
   try {
-    const j = JSON.parse(await (0, import_promises3.readFile)((0, import_node_path3.join)(raiz, "package.json"), "utf8"));
+    const j = JSON.parse(await (0, import_promises4.readFile)((0, import_node_path4.join)(raiz, "package.json"), "utf8"));
     return typeof j.name === "string" && j.name.trim() ? j.name.trim() : null;
   } catch {
     return null;
@@ -1225,7 +1282,7 @@ function majixTools(opcionesDadas = {}) {
       cuenta = new Cuenta({
         api: apiPermitida(process.env.MAJIX_TOOLS_API) ?? API_POR_DEFECTO,
         raiz: config.root,
-        version: "0.2.2",
+        version: "0.3.0",
         etiqueta: nombreProyecto ?? void 0
       });
       void cuenta.arrancar().catch(() => {
@@ -1308,6 +1365,11 @@ function majixTools(opcionesDadas = {}) {
             case `${PREFIJO}api/archivos`:
               if (!soloGet() || !exigeSesion()) return;
               return enviarJson(res, 200, await leerProyecto(config.root));
+            case `${PREFIJO}api/entorno`: {
+              if (!soloGet() || !exigeSesion()) return;
+              const prefijos = [config.envPrefix ?? "VITE_"].flat();
+              return enviarJson(res, 200, await leerEntorno(config.root, prefijos));
+            }
             case `${PREFIJO}api/comprobar-web`: {
               if (!soloGet() || !exigeSesion()) return;
               const r = await comprobarWeb(searchParams.get("url"));
@@ -1332,7 +1394,7 @@ function majixTools(opcionesDadas = {}) {
               if (!soloGet()) return;
               return enviarJson(res, 200, {
                 ok: true,
-                version: "0.2.2",
+                version: "0.3.0",
                 raiz: config.root,
                 inyecta: opciones.inyectar,
                 red: opciones.red,
@@ -1352,7 +1414,7 @@ function majixTools(opcionesDadas = {}) {
           const es = (process.env.LC_ALL ?? process.env.LANG ?? "").toLowerCase().startsWith("es");
           const texto = es ? "el panel est\xE1 abajo en el centro de tu web" : "the panel is at the bottom centre of your site";
           config.logger.info(
-            `  \x1B[35m\u279C\x1B[0m  \x1B[1mMAJIX Tools\x1B[0m v${"0.2.2"}: ${texto}`
+            `  \x1B[35m\u279C\x1B[0m  \x1B[1mMAJIX Tools\x1B[0m v${"0.3.0"}: ${texto}`
           );
         }, 0);
       });

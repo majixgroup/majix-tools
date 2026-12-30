@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/*! MAJIX Tools v0.3.0 · © MAJIX · MIT · https://majixlab.com/open-source/majix-tools */
 
 // src/cli/index.ts
 import { spawnSync } from "node:child_process";
@@ -432,7 +433,7 @@ function textos(idioma) {
 }
 
 // src/cli/index.ts
-var VERSION = "0.2.2";
+var VERSION = "0.3.0";
 function fuenteDesde(valor) {
   if (/^[a-z][a-z0-9+.-]*:/i.test(valor) && !/^[a-z]:[\\/]/i.test(valor)) return valor;
   return isAbsolute(valor) ? valor : resolve(process.cwd(), valor);
