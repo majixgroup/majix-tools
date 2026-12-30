@@ -1,6 +1,6 @@
 // © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { execFile } from "node:child_process";
-import { readdir, readFile, stat } from "node:fs/promises";
+import { open, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
 
@@ -14,7 +14,7 @@ import { promisify } from "node:util";
  *
  * Los valores se leen para poder separar «NOMBRE=valor» de una línea, pero
  * NO se guardan ni se devuelven: solo sale el nombre. Tamaño máximo por
- * fichero para que un `.env` enorme no se lea entero.
+ * fichero (256 KB) para que un `.env` enorme no se lea entero.
  * ---------------------------------------------------------------------- */
 
 const ejecutar = promisify(execFile);
@@ -61,9 +61,19 @@ export async function leerEntorno(raiz: string, prefijos: string[]) {
   const ficheros: FicheroEntorno[] = [];
   for (const nombre of entradas.sort()) {
     try {
-      const ruta = join(raiz, nombre);
-      if ((await stat(ruta)).size > MAX_BYTES) continue;
-      const nombres = nombresDeEnv(await readFile(ruta, "utf8"));
+      /* Se abre UNA vez y se lee del mismo descriptor, como mucho MAX_BYTES + 1: si el fichero cambia entre
+         medirlo y leerlo no hay carrera, y uno enorme nunca se carga entero. */
+      const fichero = await open(join(raiz, nombre), "r");
+      let contenido: Buffer;
+      try {
+        const buf = Buffer.alloc(MAX_BYTES + 1);
+        const { bytesRead } = await fichero.read(buf, 0, buf.length, 0);
+        if (bytesRead > MAX_BYTES) continue;
+        contenido = buf.subarray(0, bytesRead);
+      } finally {
+        await fichero.close();
+      }
+      const nombres = nombresDeEnv(contenido.toString("utf8"));
       ficheros.push({
         nombre,
         ignorado: nombre === ".env.example" ? true : await ignoradoPorGit(raiz, nombre),
