@@ -5,6 +5,9 @@ import { useIdioma, type ClaveTexto } from "../idioma";
 import { ordenar, resumir, type Hallazgo, type Nivel } from "./hallazgos";
 import { extraerPagina } from "./pagina";
 import { reglasAccesibilidad, reglasSeo } from "./reglas-pagina";
+import { reglasCabeceras, reglasEntorno, reglasRecursos, type Entorno } from "./reglas-seguridad";
+import { extraerRecursos, leerCabeceras } from "./seguridad-pagina";
+import { API } from "../proyecto";
 
 /* ---------------------------------------------------------------------- *
  * AUDITORÍA · ACCESIBILIDAD Y SEO — las reglas básicas sobre la página abierta
@@ -66,10 +69,40 @@ function Fila({ h }: { h: Hallazgo }) {
   );
 }
 
-export default function SeccionHallazgos({ tipo }: { tipo: "accesibilidad" | "seo" }) {
+type Tipo = "accesibilidad" | "seo" | "seguridad";
+const INTRO: Record<Tipo, ClaveTexto> = { accesibilidad: "aud.h.introA11y", seo: "aud.h.introSeo", seguridad: "aud.h.introSeg" };
+
+/** Cabeceras + recursos + variables de entorno. Si una fuente falla, se avisa y las demás siguen. */
+async function auditarSeguridad(): Promise<{ hallazgos: Hallazgo[]; avisos: ClaveTexto[] }> {
+  const avisos: ClaveTexto[] = [];
+  const hallazgos: Hallazgo[] = reglasRecursos(extraerRecursos(document, location.origin));
+  try {
+    hallazgos.push(...reglasCabeceras(await leerCabeceras(location.href), location.protocol === "https:"));
+  } catch {
+    avisos.push("aud.h.segSinCabeceras");
+  }
+  try {
+    const res = await fetch(`${API}/entorno`);
+    if (!res.ok) throw new Error(String(res.status));
+    hallazgos.push(...reglasEntorno((await res.json()) as Entorno));
+  } catch {
+    avisos.push("aud.h.segSinEntorno");
+  }
+  return { hallazgos, avisos };
+}
+
+export default function SeccionHallazgos({ tipo }: { tipo: Tipo }) {
   const { t } = useIdioma();
   const [hallazgos, setHallazgos] = useState<Hallazgo[]>([]);
+  const [avisos, setAvisos] = useState<ClaveTexto[]>([]);
   const analizar = useCallback(() => {
+    if (tipo === "seguridad") {
+      void auditarSeguridad().then((r) => {
+        setHallazgos(ordenar(r.hallazgos));
+        setAvisos(r.avisos);
+      });
+      return;
+    }
     const foto = extraerPagina(document);
     setHallazgos(ordenar(tipo === "seo" ? reglasSeo(foto) : reglasAccesibilidad(foto)));
   }, [tipo]);
@@ -82,8 +115,16 @@ export default function SeccionHallazgos({ tipo }: { tipo: "accesibilidad" | "se
   return (
     <div className="mx-auto max-w-[780px]">
       <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-        {t(tipo === "seo" ? "aud.h.introSeo" : "aud.h.introA11y")}
+        {t(INTRO[tipo])}
       </p>
+      {tipo === "seguridad" && location.protocol !== "https:" && (
+        <p className="mt-2 text-[12px] leading-relaxed text-[#f5a623]">{t("aud.h.segDesarrollo")}</p>
+      )}
+      {avisos.map((a) => (
+        <p key={a} className="mt-2 text-[12px] leading-relaxed text-[#f5a623]">
+          {t(a)}
+        </p>
+      ))}
 
       <div className="mt-3.5 grid grid-cols-3 gap-2.5">
         <Cuadro nivel="error" n={resumen.error} etiqueta={t("aud.h.errores")} />

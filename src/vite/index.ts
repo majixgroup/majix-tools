@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { enviarJson, leerCuerpoJson, permitido } from "../servidor/http";
 import { leerProyecto } from "../servidor/archivos";
 import { comprobarWeb } from "../servidor/comprobar-web";
+import { leerEntorno } from "../servidor/entorno";
 import { credenciales, searchConsole } from "../servidor/search-console";
 import { Cuenta, apiPermitida, API_POR_DEFECTO } from "../servidor/cuenta";
 import { diasDeSearchConsole } from "../servidor/muestras";
@@ -198,6 +199,11 @@ export function majixTools(opcionesDadas: OpcionesMajixTools = {}): Plugin {
             case `${PREFIJO}api/archivos`:
               if (!soloGet() || !exigeSesion()) return;
               return enviarJson(res, 200, await leerProyecto(config.root));
+            case `${PREFIJO}api/entorno`: {
+              if (!soloGet() || !exigeSesion()) return;
+              const prefijos = [config.envPrefix ?? "VITE_"].flat();
+              return enviarJson(res, 200, await leerEntorno(config.root, prefijos));
+            }
             case `${PREFIJO}api/comprobar-web`: {
               if (!soloGet() || !exigeSesion()) return;
               const r = await comprobarWeb(searchParams.get("url"));
