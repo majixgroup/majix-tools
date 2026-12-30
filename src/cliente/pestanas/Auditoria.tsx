@@ -1,6 +1,6 @@
 // © MAJIX — MAJIX Tools · MIT · https://majixlab.com/open-source/majix-tools
 import { useState, type ReactNode } from "react";
-import { Accessibility, Gauge, Search } from "lucide-react";
+import { Accessibility, Gauge, Search, ShieldCheck } from "lucide-react";
 import { useIdioma, type ClaveTexto } from "../idioma";
 import type { Metricas } from "../metricas";
 import SeccionHallazgos from "../auditoria/SeccionHallazgos";
@@ -20,6 +20,7 @@ const SECCIONES: Seccion[] = [
   { id: "presupuestos", titulo: "aud.presupuestos", Icono: Gauge, pintar: (m) => <SeccionPresupuestos m={m} /> },
   { id: "accesibilidad", titulo: "aud.accesibilidad", Icono: Accessibility, pintar: () => <SeccionHallazgos tipo="accesibilidad" /> },
   { id: "seo", titulo: "aud.seo", Icono: Search, pintar: () => <SeccionHallazgos tipo="seo" /> },
+  { id: "seguridad", titulo: "aud.seguridad", Icono: ShieldCheck, pintar: () => <SeccionHallazgos tipo="seguridad" /> },
 ];
 
 const CLAVE_ALMACEN = "majix-tools:auditoria";
