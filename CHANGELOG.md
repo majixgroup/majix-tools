@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 · preview — 2026-12-30
+
+**Auditoría, paleta de comandos y un repositorio blindado.**
+
+- **Nueva pestaña Auditoría**, con cuatro secciones, todas locales (no sale nada a MAJIX):
+  - **Presupuestos de rendimiento**: un límite por métrica (LCP, CLS, INP, TTFB, peticiones, peso, errores) con los umbrales «buenos» de Google por defecto, aviso en la pestaña y punto rojo en su icono cuando una carga los pasa, y comparación con la mediana de las cargas anteriores.
+  - **Accesibilidad** y **SEO** de la página abierta: idioma, `alt`, nombres de enlaces, botones y campos, saltos de encabezado, título, descripción, `<h1>`, viewport, canonical, Open Graph y `noindex`; cada hallazgo dice dónde está y cómo arreglarlo.
+  - **Seguridad**: cabeceras de la propia página, recursos mixtos, formularios por HTTP, `target="_blank"` sin `rel`, scripts de terceros sin `integrity` y los **nombres** (nunca los valores) de tus variables de entorno: avisa de un `.env` que git no ignora y de variables `VITE_*` con nombre de secreto.
+- **Paleta de comandos** con **Alt+Mayús+K**: escribe y ve a cualquier pestaña o acción. Es a propósito distinto de ⌘K, que casi toda web usa para su propio buscador.
+- **Widgets** fijos sobre tu web, arrastrables a las cuatro esquinas, y **funciones de pago con candado** (pantalla que explica el plan y botón para contratarlo en majixlab.com), más **Informes** en CSV/JSON (Pro). Marca de agua de MAJIX en todo el código (`npm run marca`).
+- **Seguridad del repositorio y de la cadena de suministro:** CodeQL en cada PR, revisión de dependencias, acciones fijadas por hash, integridad de `dist/` (solo cambia en el PR de una versión y debe coincidir con lo que sale de compilar `src/`), CODEOWNERS con Cybersecurity, `TRADEMARKS.md` y 9 pruebas automáticas de seguridad del plugin (quién puede hablar con él, direcciones privadas prohibidas, secretos que nunca salen).
+- Arreglo: lectura del `.env` desde un solo descriptor (aviso de CodeQL) y `semver` 6.3.2 (ReDoS en una dependencia de desarrollo). 96 pruebas, 0 vulnerabilidades.
+
+*Audit tab (budgets with alerts and comparison against the median, accessibility, SEO and security — environment variable NAMES only, never values), a command palette on Alt+Shift+K (deliberately not ⌘K), widgets, plan padlocks, CSV/JSON reports, and a hardened repository: CodeQL, dependency review, pinned actions, `dist/` integrity, CODEOWNERS, TRADEMARKS.md and automated security tests.*
+
 ## 0.2.2 · preview — 2026-11-10
 
 - La página donde se confirma el código es ahora **`majixlab.com/devtool/conectar`** (la dirección anterior, `/conectar`, redirige a la nueva). La instalación por defecto queda fijada a la etiqueta `v0.2.2`.

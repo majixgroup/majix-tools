@@ -12,7 +12,7 @@ Mide tu web en tu propio equipo mientras la construyes —Web Vitals, FPS, red, 
 
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-7b39fc)](LICENSE)
 [![CI](https://github.com/majixgroup/majix-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/majixgroup/majix-tools/actions/workflows/ci.yml)
-[![Versión](https://img.shields.io/badge/versi%C3%B3n-0.2.2%20preview-a484d7)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versi%C3%B3n-0.3.0%20preview-a484d7)](CHANGELOG.md)
 [![GitHub stars](https://img.shields.io/github/stars/majixgroup/majix-tools?style=flat&color=7b39fc)](https://github.com/majixgroup/majix-tools/stargazers)
 
 [![Vite 5+](https://img.shields.io/badge/Vite-%E2%89%A5%205-646cff)](https://vite.dev)
@@ -50,7 +50,7 @@ Eso es todo. `init` detecta tu gestor de paquetes (npm, pnpm, yarn o bun) y el t
 <summary><b>Instalación manual, paso a paso</b></summary>
 
 ```bash
-npm install -D github:majixgroup/majix-tools#v0.2.2     # o: pnpm add -D · yarn add -D · bun add -d
+npm install -D github:majixgroup/majix-tools#v0.3.0     # o: pnpm add -D · yarn add -D · bun add -d
 ```
 
 ```ts
@@ -101,6 +101,7 @@ Sin sesión no hay panel, ni botón, ni menú: solo esa pantalla, y los endpoint
 | **Consola y red** | Errores, avisos y cada petición, registrados sin modificar tu código |
 | **Rutas** | Los enlaces de la página y las direcciones de tu `sitemap.xml` |
 | **Otras webs** | Informe HTTP de cualquier dirección: respuesta, cabeceras, seguridad y peso |
+| **Auditoría** | Presupuestos de rendimiento con aviso, y accesibilidad, SEO y seguridad básicos de la página abierta, con cómo arreglar cada hallazgo |
 | **Widgets** | Tarjetas fijas sobre tu web (Web Vitals, FPS, errores, red, Search Console, tiempo real), arrastrables a las cuatro esquinas |
 | **Informes** | Descarga tu historial de mediciones en CSV o JSON (plan Pro) |
 | **Cuenta** | Sesión, plan y registro exacto de lo que se envía a MAJIX |
@@ -117,6 +118,14 @@ Sin sesión no hay panel, ni botón, ni menú: solo esa pantalla, y los endpoint
 </table>
 
 La medición local utiliza `PerformanceObserver`, la misma API que emplean Chrome, Lighthouse y la biblioteca `web-vitals` de Google. El panel carga en dos tiempos (unos 8 KB al principio y el resto cuando el navegador está libre) dentro de un Shadow DOM, para no alterar lo que mide ni heredar el CSS de tu web.
+
+## Auditoría
+
+Una pestaña con cuatro secciones, todas **locales** (no sale nada a MAJIX): **Presupuestos** (un límite por métrica, con aviso y punto rojo en el icono cuando una carga lo pasa, y comparación con la mediana de tus cargas anteriores), **Accesibilidad**, **SEO** y **Seguridad** (cabeceras de la propia página, recursos mixtos, `target="_blank"` sin `rel`, scripts sin `integrity` y los *nombres* —nunca los valores— de tus variables de entorno, para avisarte de un `.env` que git no ignora o de una variable `VITE_*` con nombre de secreto). Cada hallazgo dice dónde está y cómo arreglarlo. Son comprobaciones de higiene decidibles desde el código: no sustituyen una auditoría completa ni una prueba de intrusión.
+
+<img src="docs/capturas/auditoria-es.webp" alt="Pestaña Auditoría, sección Accesibilidad: 4 errores y 2 avisos con su detalle desplegable" width="860">
+
+**Paleta de comandos:** `Alt+Mayús+K` (a propósito no `⌘K`, que casi toda web usa para su propio buscador) abre un buscador para ir a cualquier pestaña o acción escribiendo.
 
 ## Widgets
 
@@ -171,7 +180,7 @@ Cada carga medida en tu entorno de desarrollo aparece de inmediato en tu panel d
 
 - **Se envía, con cualquier plan:** el nombre de tu web (el `name` de tu `package.json`) y la versión de MAJIX Tools, solo para gestionar la sesión.
 - **Se envía, con Plus o Pro:** por cada carga de página, la ruta **sin parámetros ni fragmento**, LCP, CLS, INP, TTFB, FPS, fotogramas largos, tiempo de bloqueo, número de peticiones, KB y número de errores; y los totales diarios de Search Console. Además, MAJIX comprueba periódicamente **tu dominio publicado** y consulta los datos de campo de Chrome.
-- **Nunca:** tu código, tus archivos, tus claves ni variables de entorno, URLs completas, cabeceras, cookies, el contenido de tu consola ni tu IP.
+- **Nunca:** tu código, tus archivos, tus claves ni el valor de ninguna variable de entorno (la sección Seguridad solo lee los *nombres*, en tu equipo), URLs completas, cabeceras, cookies, el contenido de tu consola ni tu IP.
 - Esa lista se filtra **en tu ordenador**, antes de enviar ([`src/servidor/muestras.ts`](src/servidor/muestras.ts)), y la pestaña **Cuenta** muestra cada envío tal cual salió.
 - **El token** reside únicamente en tu servidor de desarrollo, en un fichero con permisos 600 de tu carpeta de configuración, fuera del proyecto. El navegador nunca lo ve; en MAJIX solo se guarda su hash; caduca a los 30 días sin uso y se revoca desde tu panel de MAJIX. Una prueba automática comprueba que no aparece en nada de lo que ve el navegador.
 - **Cero bytes en producción:** el plugin solo actúa con `vite serve`, y una prueba automatizada lo verifica sobre una compilación real.
@@ -219,7 +228,7 @@ La prueba de integración instala el paquete en un proyecto nuevo, inicia sesió
 
 ## Hoja de ruta
 
-Ideas que se están valorando, **no son compromisos ni fechas**: presupuestos de rendimiento con avisos, comparación entre cargas, informes de accesibilidad y SEO básicos, análisis del peso de cada módulo, inspección de variables de entorno y cabeceras de tu servidor de desarrollo, una paleta de comandos (`⌘K`) y el CRM propio del plan Pro. Si echas algo en falta, [abre una propuesta](https://github.com/majixgroup/majix-tools/issues/new?template=feature.yml).
+Ideas que se están valorando, **no son compromisos ni fechas**: análisis del peso de cada módulo, contraste de color y orden del foco en la auditoría de accesibilidad, y el CRM propio del plan Pro (que vivirá en los servidores de MAJIX). Si echas algo en falta, [abre una propuesta](https://github.com/majixgroup/majix-tools/issues/new?template=feature.yml).
 
 ## Contribuir y soporte
 

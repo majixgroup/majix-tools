@@ -12,7 +12,8 @@
  * ---------------------------------------------------------------------- */
 
 import { execFileSync } from "node:child_process";
-import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { chmodSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
@@ -92,6 +93,38 @@ await build({
   define: { ...comun.define, "process.env.NODE_ENV": '"production"' },
   banner: { js: `${MARCA.slice(0, -3)}— solo desarrollo */` },
 });
+
+/* ── NOMBRES DE CHUNK QUE NO DEPENDEN DE DÓNDE SE COMPILE ──
+   esbuild mezcla en el hash del nombre de un chunk la RUTA ABSOLUTA del fichero de entrada: el mismo código
+   compilado en `/Users/ana/…` y en `/home/runner/…` da el mismo contenido con otro nombre, y la comprobación de
+   integridad de `dist/` (que compila en el CI y compara con lo confirmado) fallaría siempre. Aquí se renombra cada
+   chunk con un hash de SU CONTENIDO, empezando por los que no dependen de otros chunks, y se reescriben las
+   referencias. Resultado: el mismo código da los mismos nombres en cualquier carpeta y en cualquier equipo. */
+function normalizarChunks(carpeta) {
+  const RE = /cliente-panel-[A-Za-z0-9]{8}\.js/g;
+  const ficheros = () => readdirSync(carpeta).filter((f) => /\.(c?js)$/.test(f));
+  const pendientes = new Set(readdirSync(carpeta).filter((f) => /^cliente-panel-[A-Za-z0-9]{8}\.js$/.test(f)));
+  const hechos = new Set();
+  while (pendientes.size) {
+    const listo = [...pendientes].find((c) => {
+      const refs = (readFileSync(join(carpeta, c), "utf8").match(RE) ?? []).filter((r) => r !== c);
+      return refs.every((r) => hechos.has(r) || !pendientes.has(r));
+    }) ?? [...pendientes][0]; /* un ciclo (no debería haberlo): se sigue por el primero */
+    pendientes.delete(listo);
+    const contenido = readFileSync(join(carpeta, listo), "utf8");
+    const nuevo = `cliente-panel-${createHash("sha256").update(contenido).digest("hex").slice(0, 8).toUpperCase()}.js`;
+    if (nuevo !== listo) {
+      renameSync(join(carpeta, listo), join(carpeta, nuevo));
+      for (const f of ficheros()) {
+        const ruta = join(carpeta, f);
+        const texto = readFileSync(ruta, "utf8");
+        if (texto.includes(listo)) writeFileSync(ruta, texto.split(listo).join(nuevo));
+      }
+    }
+    hechos.add(nuevo);
+  }
+}
+normalizarChunks(DIST);
 
 await build({
   ...comun,
