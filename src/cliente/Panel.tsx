@@ -11,6 +11,7 @@ import {
   Globe2,
   LayoutDashboard,
   Linkedin,
+  Languages,
   Maximize2,
   Minimize2,
   Route,
@@ -31,6 +32,8 @@ import Cuenta from "./pestanas/Cuenta";
 import Informes from "./pestanas/Informes";
 import GaleriaWidgets from "./pestanas/Widgets";
 import Auditoria from "./pestanas/Auditoria";
+import Paleta, { type Comando } from "./paleta/Paleta";
+import { esAtajoPaleta } from "./paleta/filtrar";
 import { useAuditoria } from "./auditoria/usar-excedidos";
 import CapaWidgets from "./widgets/Capa";
 import { BloqueoPlan, Candado } from "./Candado";
@@ -242,6 +245,7 @@ export default function Panel() {
       : "dashboard";
   });
   const [cargando, setCargando] = useState(false);
+  const [paleta, setPaleta] = useState(false);
   const [ampliado, setAmpliado] = useState(
     () => leer("majix-tools:ampliado") === "1",
   );
@@ -311,15 +315,68 @@ export default function Panel() {
     return () => window.removeEventListener("keydown", alPulsar);
   }, [abierto]);
 
+  /* Alt+Mayús+K abre la paleta desde cualquier sitio (y el panel, si estaba cerrado). Nunca ⌘K: es de la web del usuario. */
+  useEffect(() => {
+    if (!conectada) return;
+    const alPulsar = (e: KeyboardEvent) => {
+      if (!esAtajoPaleta(e)) return;
+      e.preventDefault();
+      setAbierto(true);
+      if (!yaCargado.current) {
+        yaCargado.current = true;
+        setCargando(true);
+      }
+      setPaleta((p) => !p);
+    };
+    window.addEventListener("keydown", alPulsar);
+    return () => window.removeEventListener("keydown", alPulsar);
+  }, [conectada]);
+
   /* Sin sesión no hay panel, ni botón, ni menú: solo la puerta, a pantalla completa. Mientras se hace la primera
      comprobación, nada (así no parpadea la puerta a quien ya tiene sesión). */
   if (!sesion) return null;
   if (!conectada) return <PantallaSesion />;
 
+  const comandos: Comando[] = [
+    ...PESTANAS.map(({ id, etiqueta, descripcion, Icono }): Comando => ({
+      id: `ir-${id}`,
+      texto: t(etiqueta) as string,
+      palabras: t(descripcion) as string,
+      grupo: t("pal.grupoIr"),
+      icono: <Icono className="h-4 w-4" aria-hidden />,
+      accion: () => elegir(id),
+    })),
+    {
+      id: "ampliar",
+      texto: t(ampliado ? "pal.reducir" : "pal.ampliar"),
+      palabras: "tamaño pantalla completa size fullscreen",
+      grupo: t("pal.grupoAcciones"),
+      icono: <Maximize2 className="h-4 w-4" aria-hidden />,
+      accion: alternarAmpliado,
+    },
+    {
+      id: "idioma",
+      texto: t("pal.idioma"),
+      palabras: "language español english",
+      grupo: t("pal.grupoAcciones"),
+      icono: <Languages className="h-4 w-4" aria-hidden />,
+      accion: () => cambiar(idioma === "es" ? "en" : "es"),
+    },
+    {
+      id: "cerrar",
+      texto: t("pal.cerrar"),
+      palabras: "ocultar salir close hide",
+      grupo: t("pal.grupoAcciones"),
+      icono: <X className="h-4 w-4" aria-hidden />,
+      accion: () => setAbierto(false),
+    },
+  ];
+
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[2147483000] flex justify-center px-2">
       {/* Los widgets van primero: dentro de este mismo contexto de apilado, la ventana y el botón se pintan encima. */}
       <CapaWidgets m={m} />
+      {paleta && <Paleta comandos={comandos} onCerrar={() => setPaleta(false)} />}
       <div className="relative flex flex-col items-center">
         {/* ── LA VENTANA ──
             Solo existe mientras está abierta: cerrada no hay pestañas
